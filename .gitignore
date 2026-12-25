@@ -43,3 +43,6 @@ pnpm-debug.log*
 # Misc
 .turbo/
 .vercel
+
+# Build artifacts for serverless functions
+api/server.bundle.js

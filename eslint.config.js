@@ -12,5 +12,8 @@ export default config(
   {
     prettier: true,
     markdown: true
+  },
+  {
+    ignores: ['api/server.bundle.js', 'dist/']
   }
 )

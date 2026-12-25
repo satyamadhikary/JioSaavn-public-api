@@ -1,4 +1,4 @@
 import { handle } from 'hono/vercel'
-import app from './server.bundle.js'
+import app from '../dist/server.js'
 
 export default handle(app)

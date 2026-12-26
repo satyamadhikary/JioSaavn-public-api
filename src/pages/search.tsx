@@ -154,6 +154,14 @@ Search.get('/', (c) => {
              downloadUrls[0] || null
     }
 
+    function getPrimaryArtists(item) {
+      return ((item.artists && item.artists.primary) || []).map(a => a.name).join(', ')
+    }
+
+    function joinParts(parts) {
+      return parts.filter(Boolean).join(' \u00B7 ')
+    }
+
     async function search(query, type) {
       resultsContainer.innerHTML = ''
       emptyState.classList.add('hidden')
@@ -185,10 +193,10 @@ Search.get('/', (c) => {
           let subtitle = ''
           let image = ''
           if (type === 'songs') {
-            subtitle = item.primaryArtists ? item.primaryArtists + ' \u00B7 ' + item.album : item.album
+            subtitle = joinParts([getPrimaryArtists(item), item.album && item.album.name])
             image = getBestImage(item.image)
           } else if (type === 'albums') {
-            subtitle = item.artist + ' \u00B7 ' + item.year
+            subtitle = joinParts([getPrimaryArtists(item), item.year])
             image = getBestImage(item.image)
           } else if (type === 'artists') {
             subtitle = item.type
